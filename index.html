@@ -136,8 +136,9 @@
     </div>
 
     <script>
-        // 测试题目数据
+        // 测试题目数据（每个维度5题，共20题）
         const questions = [
+            // E维度（企业E vs 交易T）：第1-5题
             {
                 dimension: 'E',
                 title: '你买入一只股票的首要决策依据是？',
@@ -178,6 +179,7 @@
                     'B. 股市就是赌场，有人赚钱就有人亏钱，本质是零和博弈'
                 ]
             },
+            // F维度（基本面F vs 技术面T）：第6-10题
             {
                 dimension: 'F',
                 title: '你每天花在研究股票上的1小时里，大部分时间在做什么？',
@@ -218,6 +220,7 @@
                     'B. 有大资金在里面运作拉升'
                 ]
             },
+            // L维度（长期L vs 短期S）：第11-15题
             {
                 dimension: 'L',
                 title: '你过去一年里，平均每只股票的持仓时间大概是？',
@@ -258,6 +261,7 @@
                     'B. 落袋为安，赚到手里的钱才是自己的钱'
                 ]
             },
+            // R维度（保守R vs 激进P）：第16-20题
             {
                 dimension: 'R',
                 title: '你单只股票的最大仓位通常控制在多少？',
@@ -300,125 +304,125 @@
             }
         ];
 
-        // 16种SBTI类型数据
+        // 16种SBTI类型完整数据
         const types = {
             'EFLR': {
                 icon: '🧙‍♂️',
                 name: '巴菲特型',
                 tagline: '价值投资王者，时间的朋友',
-                suitable: '高股息红利股+低估价值股长期持有，指数基金定投。',
-                trap: '容易陷入价值陷阱，对新兴行业反应迟钝，不要盲目抄底衰退行业。'
+                suitable: '高股息红利股+低估价值股长期持有，指数基金定投。你是A股市场的稀缺物种，耐心是你最大的武器。',
+                trap: '容易陷入价值陷阱，对新兴行业反应迟钝，不要盲目抄底衰退行业，要学会接受新事物。'
             },
             'EFPR': {
                 icon: '🏹',
                 name: '成长猎手型',
                 tagline: '赛道之王，景气度信徒',
-                suitable: '买入高成长行业龙头，持有1-3年吃业绩增长，关注行业景气度变化。',
-                trap: '容易在高位接盘，成长股杀估值时损失惨重，不要追高估值股票。'
+                suitable: '买入高成长行业龙头，持有1-3年吃业绩增长，关注行业景气度变化，在景气度拐点时卖出。',
+                trap: '容易在高位接盘，成长股杀估值时损失惨重，不要追高估值股票，学会在景气度高点止盈。'
             },
             'EFLP': {
                 icon: '🦅',
                 name: '逆向投资者型',
                 tagline: '别人恐惧我贪婪，熊市赢家',
-                suitable: '在市场恐慌时买入优质公司，估值修复后卖出，越跌越买。',
-                trap: '抄底抄在半山腰，过早卖出错过主升浪，不要抄底基本面恶化的公司。'
+                suitable: '在市场恐慌时买入优质公司，估值修复后卖出，越跌越买，但只买基本面过硬的公司。',
+                trap: '抄底抄在半山腰，过早卖出错过主升浪，不要抄底基本面恶化的公司，要给市场足够的时间。'
             },
             'EFSP': {
                 icon: '🔍',
                 name: '夹头型',
                 tagline: '嘴上说价值，心里想交易',
-                suitable: '指数基金定投，不要尝试个股投资，避免追涨杀跌。',
-                trap: '本来想做短线，套牢后被迫长期持有，好公司拿不住，垃圾公司拿一辈子。'
+                suitable: '指数基金定投是你的最佳选择，不要尝试个股投资，避免追涨杀跌，用纪律约束自己的交易冲动。',
+                trap: '本来想做短线，套牢后被迫长期持有，好公司拿不住，垃圾公司拿一辈子，要统一自己的投资体系。'
             },
             'ETLR': {
                 icon: '📊',
                 name: '指数信徒型',
                 tagline: '躺平之王，A股最聪明的人',
-                suitable: '宽基指数基金定投，低估买入高估卖出，长期持有。',
-                trap: '牛市收益低，容易在熊市放弃定投，不要频繁操作。'
+                suitable: '宽基指数基金定投，低估买入高估卖出，长期持有，不要频繁操作，相信国运，相信复利。',
+                trap: '牛市收益低，容易在熊市放弃定投，不要频繁看盘，不要和别人比收益，坚持自己的节奏。'
             },
             'ETPR': {
                 icon: '🎯',
                 name: '可转债玩家型',
                 tagline: '下有保底上不封顶，风险收益比大师',
-                suitable: '低价可转债投资，打新，债性+股性结合，持有到强赎或上涨。',
-                trap: '强赎风险，流动性差，不要买高价高溢价的可转债。'
+                suitable: '低价可转债投资，打新，债性+股性结合，持有到强赎或上涨，不要买高价高溢价的可转债。',
+                trap: '强赎风险，流动性差，要了解可转债的规则，不要在高价时买入，学会在强赎前卖出。'
             },
             'ETLP': {
                 icon: '🐢',
                 name: '佛系股民型',
                 tagline: '买了就不管，几年后看一眼',
-                suitable: '高股息红利股和指数基金，买入后长期持有，不要频繁看盘。',
-                trap: '对风险不敏感，容易持有垃圾公司很多年，定期检查持仓。'
+                suitable: '高股息红利股和指数基金，买入后长期持有，不要频繁看盘，定期（比如每年）检查一次持仓即可。',
+                trap: '对风险不敏感，容易持有垃圾公司很多年，要定期检查持仓，及时剔除基本面恶化的公司。'
             },
             'ETSP': {
                 icon: '🎲',
                 name: '打新专业户型',
                 tagline: '赚点零花钱，不亏就是赢',
-                suitable: '新股和可转债打新，不要参与二级市场交易。',
-                trap: '打新收益不稳定，不要为了打新而买股票。'
+                suitable: '新股和可转债打新，不要参与二级市场交易，用打新赚的钱补贴家用，心态放平和。',
+                trap: '打新收益不稳定，不要为了打新而买股票，不要因为中签率低就放弃，坚持就是胜利。'
             },
             'TFLR': {
                 icon: '📈',
                 name: '波段高手型',
                 tagline: '高抛低吸大师，趋势追随者',
-                suitable: '中期波段交易，结合基本面和技术面，赚趋势性上涨的钱。',
-                trap: '容易踏空主升浪，频繁交易增加成本，设置严格的止盈止损。'
+                suitable: '中期波段交易，结合基本面和技术面，赚趋势性上涨的钱，设置严格的止盈止损，不要恋战。',
+                trap: '容易踏空主升浪，频繁交易增加成本，不要试图卖在最高点买在最低点，吃鱼吃中段即可。'
             },
             'TFPR': {
                 icon: '⚡',
                 name: '主题投资者型',
                 tagline: '紧跟政策，把握大趋势',
-                suitable: '投资国家政策支持的主题行业，持有3-6个月，政策转向时卖出。',
-                trap: '主题炒作退潮时容易被套，不要追高已经炒过的主题。'
+                suitable: '投资国家政策支持的主题行业，持有3-6个月，政策转向时卖出，不要追高已经炒过的主题。',
+                trap: '主题炒作退潮时容易被套，不要相信主题的长期故事，要在人声鼎沸时离场。'
             },
             'TFLP': {
                 icon: '📉',
-                name: '技术分析大师型',
-                tagline: '沉迷各种指标，最终亏光',
-                suitable: '放弃技术分析，转向指数基金定投，不要频繁交易。',
-                trap: '过度相信技术指标，忽略基本面，容易被主力骗线。'
+                name: '技术分析爱好者型',
+                tagline: '沉迷各种指标，不断学习',
+                suitable: '可以用技术分析辅助决策，但不要完全依赖技术指标，要结合基本面，降低交易频率。',
+                trap: '过度相信技术指标，忽略基本面，容易被主力骗线，不要频繁交易，不要试图预测每一个波动。'
             },
             'TFSP': {
                 icon: '🐑',
                 name: '追涨杀跌型',
-                tagline: '热点收割机，韭菜本菜',
-                suitable: '立即停止个股交易，只做指数基金定投，不要看盘。',
-                trap: '哪里涨得好买哪里，高位接盘，低位割肉，长期必亏。'
+                tagline: '热点收割机，需要建立纪律',
+                suitable: '先停止个股交易，只做指数基金定投，不要看盘，不要追热点，用时间换空间，慢慢建立自己的投资体系。',
+                trap: '哪里涨得好买哪里，高位接盘，低位割肉，长期必亏，要克服自己的贪婪和恐惧，用纪律约束自己。'
             },
             'TTLR': {
                 icon: '⌨️',
-                name: '日内交易员型',
-                tagline: '盯盘狂魔，券商打工仔',
-                suitable: '放弃日内交易，转向中长期投资，降低交易频率。',
-                trap: '交易成本极高，胜率极低，长期必亏，不要做T。'
+                name: '日内交易尝试者型',
+                tagline: '精力旺盛，喜欢刺激',
+                suitable: '放弃日内交易，转向中长期投资，降低交易频率，把时间花在研究公司上，而不是盯盘上。',
+                trap: '交易成本极高，胜率极低，长期必亏，不要做T，不要试图赚每一个小钱，要赚大钱。'
             },
             'TTPR': {
                 icon: '🔥',
-                name: '游资型',
-                tagline: '涨停板敢死队，龙头战法大师',
-                suitable: '只有职业选手才能做，普通散户不要尝试。',
-                trap: '99%的散户学不会，一旦失败就是连续跌停，不要打板。'
+                name: '短线交易者型',
+                tagline: '杀伐果断，纪律性强',
+                suitable: '只有职业选手才能在短线交易中持续赚钱，如果你不是职业选手，建议转向中长期投资。',
+                trap: '99%的散户在短线交易中亏钱，不要羡慕别人的短期高收益，要追求长期稳定的收益。'
             },
             'TTLP': {
                 icon: '💸',
-                name: '消息灵通人士型',
-                tagline: '靠内幕消息赚钱，风险极高',
-                suitable: '不要相信任何内幕消息，靠自己的分析投资。',
-                trap: '内幕消息往往是陷阱，容易被割韭菜，还可能违法。'
+                name: '消息投资者型',
+                tagline: '喜欢打听消息，需要回归正轨',
+                suitable: '不要相信任何内幕消息，靠自己的分析投资，消息往往是陷阱，要学会独立思考。',
+                trap: '内幕消息往往是陷阱，容易被割韭菜，还可能违法，不要打听消息，不要传播消息，要做一个理性的投资者。'
             },
             'TTSP': {
                 icon: '🎰',
                 name: '杠杆赌徒型',
-                tagline: 'all in 梭哈，一把定输赢',
-                suitable: '立即退出股市，不要碰任何杠杆工具。',
-                trap: '一旦赌错就是爆仓，本金全部亏光，不要加杠杆。'
+                tagline: 'all in 梭哈，需要先建立风险意识',
+                suitable: '立即退出股市，不要碰任何杠杆工具，先学习投资知识，建立风险意识，再用小资金尝试。',
+                trap: '一旦赌错就是爆仓，本金全部亏光，不要加杠杆，不要all in，要敬畏市场，要控制风险。'
             }
         };
 
         // 全局变量
         let currentQuestion = 0;
-        const answers = { E: 0, F: 0, L: 0, R: 0 };
+        const userAnswers = new Array(questions.length).fill(null); // 保存每道题的答案：0=选A，1=选B，null=未选
 
         // DOM元素
         const startPage = document.getElementById('start-page');
@@ -466,7 +470,7 @@
         // 重新测试
         restartBtn.addEventListener('click', () => {
             currentQuestion = 0;
-            Object.keys(answers).forEach(key => answers[key] = 0);
+            userAnswers.fill(null);
             resultPage.classList.add('hidden');
             startPage.classList.remove('hidden');
         });
@@ -504,9 +508,7 @@
                 optionElement.textContent = option;
 
                 // 如果已经选择过这个选项，高亮显示
-                if (answers[question.dimension] && index === 0) {
-                    optionElement.classList.add('border-primary', 'bg-blue-50');
-                } else if (!answers[question.dimension] && index === 1) {
+                if (userAnswers[currentQuestion] === index) {
                     optionElement.classList.add('border-primary', 'bg-blue-50');
                 }
 
@@ -520,7 +522,7 @@
                     optionElement.classList.add('border-primary', 'bg-blue-50');
 
                     // 保存答案
-                    answers[question.dimension] = index === 0 ? 1 : 0;
+                    userAnswers[currentQuestion] = index;
 
                     // 启用下一题按钮
                     nextBtn.disabled = false;
@@ -536,21 +538,27 @@
             nextBtn.textContent = currentQuestion === questions.length - 1 ? '查看结果' : '下一题';
 
             // 如果已经选择过答案，启用下一题按钮
-            nextBtn.disabled = false;
+            nextBtn.disabled = userAnswers[currentQuestion] === null;
         }
 
-        // 显示结果
+        // 计算得分并显示结果
         function showResult() {
             testPage.classList.add('hidden');
             resultPage.classList.remove('hidden');
 
-            // 计算最终得分
-            const eScore = answers.E;
-            const fScore = answers.F;
-            const lScore = answers.L;
-            const rScore = answers.R;
+            // 统计每个维度的得分（选A得1分，选B得0分）
+            let eScore = 0, fScore = 0, lScore = 0, rScore = 0;
+            
+            questions.forEach((q, index) => {
+                if (userAnswers[index] === 0) { // 选A
+                    if (q.dimension === 'E') eScore++;
+                    if (q.dimension === 'F') fScore++;
+                    if (q.dimension === 'L') lScore++;
+                    if (q.dimension === 'R') rScore++;
+                }
+            });
 
-            // 确定类型
+            // 确定类型（得分≥3取前项，否则取后项）
             const type = 
                 (eScore >= 3 ? 'E' : 'T') +
                 (fScore >= 3 ? 'F' : 'T') +
@@ -573,17 +581,32 @@
                     <span>企业E / 交易T</span>
                     <span class="font-medium">${eScore >= 3 ? '企业E' : '交易T'} (${eScore}/5)</span>
                 </div>
-                <div class="flex justify-between items-center">
+                <div class="w-full bg-gray-200 rounded-full h-2 mt-1">
+                    <div class="bg-primary h-2 rounded-full" style="width: ${eScore * 20}%"></div>
+                </div>
+                
+                <div class="flex justify-between items-center mt-4">
                     <span>基本面F / 技术面T</span>
                     <span class="font-medium">${fScore >= 3 ? '基本面F' : '技术面T'} (${fScore}/5)</span>
                 </div>
-                <div class="flex justify-between items-center">
+                <div class="w-full bg-gray-200 rounded-full h-2 mt-1">
+                    <div class="bg-primary h-2 rounded-full" style="width: ${fScore * 20}%"></div>
+                </div>
+                
+                <div class="flex justify-between items-center mt-4">
                     <span>长期L / 短期S</span>
                     <span class="font-medium">${lScore >= 3 ? '长期L' : '短期S'} (${lScore}/5)</span>
                 </div>
-                <div class="flex justify-between items-center">
+                <div class="w-full bg-gray-200 rounded-full h-2 mt-1">
+                    <div class="bg-primary h-2 rounded-full" style="width: ${lScore * 20}%"></div>
+                </div>
+                
+                <div class="flex justify-between items-center mt-4">
                     <span>保守R / 激进P</span>
                     <span class="font-medium">${rScore >= 3 ? '保守R' : '激进P'} (${rScore}/5)</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2 mt-1">
+                    <div class="bg-primary h-2 rounded-full" style="width: ${rScore * 20}%"></div>
                 </div>
             `;
         }
