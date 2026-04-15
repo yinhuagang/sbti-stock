@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBTI股民性格测试 - 找到最适合你的投资方式</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        success: '#00B42A',
+                        danger: '#F53F3F',
+                        warning: '#FF7D00',
+                        dark: '#1D2129',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-shadow {
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            }
+            .btn-hover {
+                transition: all 0.3s ease;
+            }
+            .btn-hover:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(22, 93, 255, 0.3);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen font-sans">
+    <!-- 开始页面 -->
+    <div id="start-page" class="min-h-screen flex flex-col items-center justify-center px-4 py-12">
+        <div class="max-w-2xl w-full bg-white rounded-2xl card-shadow p-8 md:p-12 text-center">
+            <div class="text-6xl mb-6">📈</div>
+            <h1 class="text-3xl md:text-4xl font-bold text-dark mb-4">SBTI股民性格测试</h1>
+            <p class="text-gray-600 mb-8 text-lg">
+                20道题，测出你的投资性格<br>
+                找到最适合你的赚钱方式，避开性格陷阱
+            </p>
+            <div class="bg-blue-50 rounded-lg p-4 mb-8 text-left">
+                <p class="text-primary font-medium mb-2">📋 测试说明</p>
+                <ul class="text-gray-600 space-y-1 text-sm">
+                    <li>• 共20道题，预计用时3分钟</li>
+                    <li>• 请根据你的<strong>真实投资行为</strong>选择，而非"你认为正确的做法"</li>
+                    <li>• 结果仅供参考，不构成任何投资建议</li>
+                </ul>
+            </div>
+            <button id="start-btn" class="bg-primary text-white px-8 py-3 rounded-lg font-medium text-lg btn-hover w-full md:w-auto">
+                开始测试
+            </button>
+        </div>
+    </div>
+
+    <!-- 测试页面 -->
+    <div id="test-page" class="min-h-screen flex flex-col items-center justify-center px-4 py-12 hidden">
+        <div class="max-w-2xl w-full bg-white rounded-2xl card-shadow p-8 md:p-12">
+            <div class="mb-8">
+                <div class="flex justify-between text-sm text-gray-500 mb-2">
+                    <span>进度</span>
+                    <span id="progress-text">1 / 20</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div id="progress-bar" class="bg-primary h-2 rounded-full transition-all duration-300" style="width: 5%"></div>
+                </div>
+            </div>
+
+            <h2 id="question-title" class="text-xl md:text-2xl font-bold text-dark mb-8"></h2>
+
+            <div id="options-container" class="space-y-4 mb-8">
+                <!-- 选项将通过JS动态生成 -->
+            </div>
+
+            <div class="flex justify-between">
+                <button id="prev-btn" class="bg-gray-100 text-gray-700 px-6 py-2 rounded-lg font-medium btn-hover hidden">
+                    上一题
+                </button>
+                <button id="next-btn" class="bg-primary text-white px-6 py-2 rounded-lg font-medium btn-hover" disabled>
+                    下一题
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结果页面 -->
+    <div id="result-page" class="min-h-screen flex flex-col items-center justify-center px-4 py-12 hidden">
+        <div class="max-w-2xl w-full bg-white rounded-2xl card-shadow p-8 md:p-12 text-center">
+            <div id="result-icon" class="text-6xl mb-4">🧙‍♂️</div>
+            <h2 id="result-type" class="text-2xl md:text-3xl font-bold text-dark mb-2">EFLR 巴菲特型</h2>
+            <p id="result-tagline" class="text-primary text-lg mb-6">价值投资王者，时间的朋友</p>
+            
+            <div class="bg-gray-50 rounded-lg p-6 mb-8 text-left">
+                <h3 class="font-bold text-dark mb-3">📊 你的性格维度</h3>
+                <div id="dimensions-container" class="space-y-3">
+                    <!-- 维度得分将通过JS动态生成 -->
+                </div>
+            </div>
+
+            <div class="bg-blue-50 rounded-lg p-6 mb-8 text-left">
+                <h3 class="font-bold text-primary mb-3">✅ 适合你的投资方式</h3>
+                <p id="suitable-investment" class="text-gray-700">
+                    高股息红利股+低估价值股长期持有，指数基金定投。
+                </p>
+            </div>
+
+            <div class="bg-red-50 rounded-lg p-6 mb-8 text-left">
+                <h3 class="font-bold text-danger mb-3">⚠️ 你的性格陷阱</h3>
+                <p id="trap" class="text-gray-700">
+                    容易陷入价值陷阱，对新兴行业反应迟钝，不要盲目抄底衰退行业。
+                </p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-4">
+                <button id="share-btn" class="bg-green-500 text-white px-6 py-3 rounded-lg font-medium btn-hover flex-1">
+                    <i class="fa fa-share-alt mr-2"></i> 分享给朋友
+                </button>
+                <button id="restart-btn" class="bg-gray-100 text-gray-700 px-6 py-3 rounded-lg font-medium btn-hover flex-1">
+                    重新测试
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 测试题目数据
+        const questions = [
+            {
+                dimension: 'E',
+                title: '你买入一只股票的首要决策依据是？',
+                options: [
+                    'A. 这家公司的产品竞争力强、盈利能力稳定，我愿意长期当股东',
+                    'B. 这只股票近期资金流入明显、走势强劲，短期内大概率能上涨'
+                ]
+            },
+            {
+                dimension: 'E',
+                title: '你对上市公司现金分红的态度是？',
+                options: [
+                    'A. 非常重要，分红是企业真金白银赚钱的证明，我会优先选高股息股',
+                    'B. 不重要，分红还要除权扣税，不如股价涨1%来得实在'
+                ]
+            },
+            {
+                dimension: 'E',
+                title: '当你持有的股票横盘了6个月，但公司每个季度的业绩都在稳步增长时，你会？',
+                options: [
+                    'A. 继续持有，甚至加仓，相信业绩最终会反映在股价上',
+                    'B. 卖掉换股，浪费时间成本，不如去买正在上涨的股票'
+                ]
+            },
+            {
+                dimension: 'E',
+                title: '你卖出股票最常见的原因是？',
+                options: [
+                    'A. 公司基本面恶化，或者估值已经严重高估',
+                    'B. 股价涨不动了，或者开始下跌，担心利润回吐'
+                ]
+            },
+            {
+                dimension: 'E',
+                title: '你更认同以下哪句话？',
+                options: [
+                    'A. 股市长期是称重机，短期是投票机',
+                    'B. 股市就是赌场，有人赚钱就有人亏钱，本质是零和博弈'
+                ]
+            },
+            {
+                dimension: 'F',
+                title: '你每天花在研究股票上的1小时里，大部分时间在做什么？',
+                options: [
+                    'A. 看公司财报、行业研报、新闻公告',
+                    'B. 看K线图、分时图、龙虎榜、各种技术指标'
+                ]
+            },
+            {
+                dimension: 'F',
+                title: '一只连续亏损的ST股，最近走出了5连板的行情，你会考虑买入吗？',
+                options: [
+                    'A. 绝对不会，没有业绩支撑的上涨都是泡沫，迟早会跌回来',
+                    'B. 会，资金说了算，能赚钱就是好股票，管它亏不亏损'
+                ]
+            },
+            {
+                dimension: 'F',
+                title: '当你持有的股票技术形态彻底走坏，但公司基本面没有任何负面消息时，你会？',
+                options: [
+                    'A. 继续持有，技术面只是短期波动，基本面才是长期决定因素',
+                    'B. 先卖出止损，等技术面走好再买回来'
+                ]
+            },
+            {
+                dimension: 'F',
+                title: '你更相信以下哪种分析方法的预测准确率？',
+                options: [
+                    'A. 基于行业景气度和公司业绩的基本面分析',
+                    'B. 基于价格走势和成交量的技术分析'
+                ]
+            },
+            {
+                dimension: 'F',
+                title: '你认为一只股票股价长期上涨的根本原因是？',
+                options: [
+                    'A. 公司的净利润持续增长',
+                    'B. 有大资金在里面运作拉升'
+                ]
+            },
+            {
+                dimension: 'L',
+                title: '你过去一年里，平均每只股票的持仓时间大概是？',
+                options: [
+                    'A. 3个月以上，很多股票持有超过1年',
+                    'B. 1周以内，大部分股票持有不超过3天'
+                ]
+            },
+            {
+                dimension: 'L',
+                title: '你持有的股票在一个月内涨了30%，你第一反应是？',
+                options: [
+                    'A. 太好了，公司的价值开始被市场认可，继续持有看更高',
+                    'B. 赚了不少了，赶紧卖了落袋为安，再找下一只'
+                ]
+            },
+            {
+                dimension: 'L',
+                title: '你能接受的最长被套时间是多久？',
+                options: [
+                    'A. 1年以上，只要公司没问题，套多久都不怕',
+                    'B. 1个月以内，超过1个月还不涨就割肉走人'
+                ]
+            },
+            {
+                dimension: 'L',
+                title: '你看盘的频率是？',
+                options: [
+                    'A. 每天收盘看一眼，或者每周看一次',
+                    'B. 开盘时间一直盯着，每分钟都要看行情'
+                ]
+            },
+            {
+                dimension: 'L',
+                title: '你更认同以下哪种投资理念？',
+                options: [
+                    'A. 时间是好公司的朋友，是坏公司的敌人',
+                    'B. 落袋为安，赚到手里的钱才是自己的钱'
+                ]
+            },
+            {
+                dimension: 'R',
+                title: '你单只股票的最大仓位通常控制在多少？',
+                options: [
+                    'A. 不超过20%，永远分散投资，不把鸡蛋放在一个篮子里',
+                    'B. 50%以上，遇到好机会会满仓一只股票'
+                ]
+            },
+            {
+                dimension: 'R',
+                title: '你对融资融券、期权、期货等杠杆工具的态度是？',
+                options: [
+                    'A. 绝对不会碰，杠杆会放大风险，一不小心就会爆仓',
+                    'B. 会用，杠杆能放大收益，富贵险中求'
+                ]
+            },
+            {
+                dimension: 'R',
+                title: '当你买入的股票亏损了10%，且没有任何基本面利空时，你会？',
+                options: [
+                    'A. 加仓摊低成本，越跌越买',
+                    'B. 割肉止损，避免亏损进一步扩大'
+                ]
+            },
+            {
+                dimension: 'R',
+                title: '你能接受的最大年度投资回撤是多少？',
+                options: [
+                    'A. 不超过20%，宁愿少赚也不能亏大钱',
+                    'B. 50%以上，只要能赚大钱，亏一半也能接受'
+                ]
+            },
+            {
+                dimension: 'R',
+                title: '如果有两个投资机会摆在你面前，你会选哪个？',
+                options: [
+                    'A. 每年稳定赚10%，几乎不会亏损',
+                    'B. 有50%的概率赚100%，也有50%的概率亏50%'
+                ]
+            }
+        ];
+
+        // 16种SBTI类型数据
+        const types = {
+            'EFLR': {
+                icon: '🧙‍♂️',
+                name: '巴菲特型',
+                tagline: '价值投资王者，时间的朋友',
+                suitable: '高股息红利股+低估价值股长期持有，指数基金定投。',
+                trap: '容易陷入价值陷阱，对新兴行业反应迟钝，不要盲目抄底衰退行业。'
+            },
+            'EFPR': {
+                icon: '🏹',
+                name: '成长猎手型',
+                tagline: '赛道之王，景气度信徒',
+                suitable: '买入高成长行业龙头，持有1-3年吃业绩增长，关注行业景气度变化。',
+                trap: '容易在高位接盘，成长股杀估值时损失惨重，不要追高估值股票。'
+            },
+            'EFLP': {
+                icon: '🦅',
+                name: '逆向投资者型',
+                tagline: '别人恐惧我贪婪，熊市赢家',
+                suitable: '在市场恐慌时买入优质公司，估值修复后卖出，越跌越买。',
+                trap: '抄底抄在半山腰，过早卖出错过主升浪，不要抄底基本面恶化的公司。'
+            },
+            'EFSP': {
+                icon: '🔍',
+                name: '夹头型',
+                tagline: '嘴上说价值，心里想交易',
+                suitable: '指数基金定投，不要尝试个股投资，避免追涨杀跌。',
+                trap: '本来想做短线，套牢后被迫长期持有，好公司拿不住，垃圾公司拿一辈子。'
+            },
+            'ETLR': {
+                icon: '📊',
+                name: '指数信徒型',
+                tagline: '躺平之王，A股最聪明的人',
+                suitable: '宽基指数基金定投，低估买入高估卖出，长期持有。',
+                trap: '牛市收益低，容易在熊市放弃定投，不要频繁操作。'
+            },
+            'ETPR': {
+                icon: '🎯',
+                name: '可转债玩家型',
+                tagline: '下有保底上不封顶，风险收益比大师',
+                suitable: '低价可转债投资，打新，债性+股性结合，持有到强赎或上涨。',
+                trap: '强赎风险，流动性差，不要买高价高溢价的可转债。'
+            },
+            'ETLP': {
+                icon: '🐢',
+                name: '佛系股民型',
+                tagline: '买了就不管，几年后看一眼',
+                suitable: '高股息红利股和指数基金，买入后长期持有，不要频繁看盘。',
+                trap: '对风险不敏感，容易持有垃圾公司很多年，定期检查持仓。'
+            },
+            'ETSP': {
+                icon: '🎲',
+                name: '打新专业户型',
+                tagline: '赚点零花钱，不亏就是赢',
+                suitable: '新股和可转债打新，不要参与二级市场交易。',
+                trap: '打新收益不稳定，不要为了打新而买股票。'
+            },
+            'TFLR': {
+                icon: '📈',
+                name: '波段高手型',
+                tagline: '高抛低吸大师，趋势追随者',
+                suitable: '中期波段交易，结合基本面和技术面，赚趋势性上涨的钱。',
+                trap: '容易踏空主升浪，频繁交易增加成本，设置严格的止盈止损。'
+            },
+            'TFPR': {
+                icon: '⚡',
+                name: '主题投资者型',
+                tagline: '紧跟政策，把握大趋势',
+                suitable: '投资国家政策支持的主题行业，持有3-6个月，政策转向时卖出。',
+                trap: '主题炒作退潮时容易被套，不要追高已经炒过的主题。'
+            },
+            'TFLP': {
+                icon: '📉',
+                name: '技术分析大师型',
+                tagline: '沉迷各种指标，最终亏光',
+                suitable: '放弃技术分析，转向指数基金定投，不要频繁交易。',
+                trap: '过度相信技术指标，忽略基本面，容易被主力骗线。'
+            },
+            'TFSP': {
+                icon: '🐑',
+                name: '追涨杀跌型',
+                tagline: '热点收割机，韭菜本菜',
+                suitable: '立即停止个股交易，只做指数基金定投，不要看盘。',
+                trap: '哪里涨得好买哪里，高位接盘，低位割肉，长期必亏。'
+            },
+            'TTLR': {
+                icon: '⌨️',
+                name: '日内交易员型',
+                tagline: '盯盘狂魔，券商打工仔',
+                suitable: '放弃日内交易，转向中长期投资，降低交易频率。',
+                trap: '交易成本极高，胜率极低，长期必亏，不要做T。'
+            },
+            'TTPR': {
+                icon: '🔥',
+                name: '游资型',
+                tagline: '涨停板敢死队，龙头战法大师',
+                suitable: '只有职业选手才能做，普通散户不要尝试。',
+                trap: '99%的散户学不会，一旦失败就是连续跌停，不要打板。'
+            },
+            'TTLP': {
+                icon: '💸',
+                name: '消息灵通人士型',
+                tagline: '靠内幕消息赚钱，风险极高',
+                suitable: '不要相信任何内幕消息，靠自己的分析投资。',
+                trap: '内幕消息往往是陷阱，容易被割韭菜，还可能违法。'
+            },
+            'TTSP': {
+                icon: '🎰',
+                name: '杠杆赌徒型',
+                tagline: 'all in 梭哈，一把定输赢',
+                suitable: '立即退出股市，不要碰任何杠杆工具。',
+                trap: '一旦赌错就是爆仓，本金全部亏光，不要加杠杆。'
+            }
+        };
+
+        // 全局变量
+        let currentQuestion = 0;
+        const answers = { E: 0, F: 0, L: 0, R: 0 };
+
+        // DOM元素
+        const startPage = document.getElementById('start-page');
+        const testPage = document.getElementById('test-page');
+        const resultPage = document.getElementById('result-page');
+        const startBtn = document.getElementById('start-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const questionTitle = document.getElementById('question-title');
+        const optionsContainer = document.getElementById('options-container');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const resultIcon = document.getElementById('result-icon');
+        const resultType = document.getElementById('result-type');
+        const resultTagline = document.getElementById('result-tagline');
+        const dimensionsContainer = document.getElementById('dimensions-container');
+        const suitableInvestment = document.getElementById('suitable-investment');
+        const trap = document.getElementById('trap');
+        const shareBtn = document.getElementById('share-btn');
+        const restartBtn = document.getElementById('restart-btn');
+
+        // 开始测试
+        startBtn.addEventListener('click', () => {
+            startPage.classList.add('hidden');
+            testPage.classList.remove('hidden');
+            renderQuestion();
+        });
+
+        // 上一题
+        prevBtn.addEventListener('click', () => {
+            currentQuestion--;
+            renderQuestion();
+        });
+
+        // 下一题
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+            } else {
+                showResult();
+            }
+        });
+
+        // 重新测试
+        restartBtn.addEventListener('click', () => {
+            currentQuestion = 0;
+            Object.keys(answers).forEach(key => answers[key] = 0);
+            resultPage.classList.add('hidden');
+            startPage.classList.remove('hidden');
+        });
+
+        // 分享功能
+        shareBtn.addEventListener('click', () => {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'SBTI股民性格测试',
+                    text: '我测出了我的投资性格，你也来试试吧！',
+                    url: window.location.href
+                });
+            } else {
+                // 复制链接到剪贴板
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    alert('链接已复制到剪贴板，快去分享给朋友吧！');
+                });
+            }
+        });
+
+        // 渲染题目
+        function renderQuestion() {
+            const question = questions[currentQuestion];
+            questionTitle.textContent = `${currentQuestion + 1}. ${question.title}`;
+            progressBar.style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+            progressText.textContent = `${currentQuestion + 1} / ${questions.length}`;
+
+            // 清空选项
+            optionsContainer.innerHTML = '';
+
+            // 生成选项
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'p-4 border border-gray-200 rounded-lg cursor-pointer hover:border-primary transition-all duration-300';
+                optionElement.textContent = option;
+
+                // 如果已经选择过这个选项，高亮显示
+                if (answers[question.dimension] && index === 0) {
+                    optionElement.classList.add('border-primary', 'bg-blue-50');
+                } else if (!answers[question.dimension] && index === 1) {
+                    optionElement.classList.add('border-primary', 'bg-blue-50');
+                }
+
+                optionElement.addEventListener('click', () => {
+                    // 移除所有选项的高亮
+                    document.querySelectorAll('#options-container > div').forEach(el => {
+                        el.classList.remove('border-primary', 'bg-blue-50');
+                    });
+
+                    // 高亮当前选项
+                    optionElement.classList.add('border-primary', 'bg-blue-50');
+
+                    // 保存答案
+                    answers[question.dimension] = index === 0 ? 1 : 0;
+
+                    // 启用下一题按钮
+                    nextBtn.disabled = false;
+                });
+
+                optionsContainer.appendChild(optionElement);
+            });
+
+            // 显示/隐藏上一题按钮
+            prevBtn.classList.toggle('hidden', currentQuestion === 0);
+
+            // 更新下一题按钮文本
+            nextBtn.textContent = currentQuestion === questions.length - 1 ? '查看结果' : '下一题';
+
+            // 如果已经选择过答案，启用下一题按钮
+            nextBtn.disabled = false;
+        }
+
+        // 显示结果
+        function showResult() {
+            testPage.classList.add('hidden');
+            resultPage.classList.remove('hidden');
+
+            // 计算最终得分
+            const eScore = answers.E;
+            const fScore = answers.F;
+            const lScore = answers.L;
+            const rScore = answers.R;
+
+            // 确定类型
+            const type = 
+                (eScore >= 3 ? 'E' : 'T') +
+                (fScore >= 3 ? 'F' : 'T') +
+                (lScore >= 3 ? 'L' : 'S') +
+                (rScore >= 3 ? 'R' : 'P');
+
+            // 获取类型数据
+            const typeData = types[type];
+
+            // 更新结果页面
+            resultIcon.textContent = typeData.icon;
+            resultType.textContent = `${type} ${typeData.name}`;
+            resultTagline.textContent = typeData.tagline;
+            suitableInvestment.textContent = typeData.suitable;
+            trap.textContent = typeData.trap;
+
+            // 渲染维度得分
+            dimensionsContainer.innerHTML = `
+                <div class="flex justify-between items-center">
+                    <span>企业E / 交易T</span>
+                    <span class="font-medium">${eScore >= 3 ? '企业E' : '交易T'} (${eScore}/5)</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span>基本面F / 技术面T</span>
+                    <span class="font-medium">${fScore >= 3 ? '基本面F' : '技术面T'} (${fScore}/5)</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span>长期L / 短期S</span>
+                    <span class="font-medium">${lScore >= 3 ? '长期L' : '短期S'} (${lScore}/5)</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span>保守R / 激进P</span>
+                    <span class="font-medium">${rScore >= 3 ? '保守R' : '激进P'} (${rScore}/5)</span>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
